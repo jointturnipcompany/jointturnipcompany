@@ -4,24 +4,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Game Studio</title>
-    <style>
-        body {
-            background: #202333;
-            color: white;
-            font-family: sans-serif;
-            text-align: center;
-            padding: 60px 20px;
-        }
 
-        h1 {
-            color: #8be9fd;
-        }
-    </style>
+    <title>My Game Studio</title>
+    <meta name="description" content="個人制作のゲームを公開しています。Play games created by My Game Studio.">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-    <h1>My Game Studio</h1>
-    <p>ゲーム公開サイトへようこそ！</p>
-    <p>これからブラウザゲームを公開していきます。</p>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">M</span>
+                <span>MY GAME STUDIO</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#" data-ja="ホーム" data-en="HOME">ホーム</a>
+                <a href="#games" data-ja="ゲーム" data-en="GAMES">ゲーム</a>
+                <a href="#about" data-ja="スタジオについて" data-en="ABOUT">スタジオについて</a>
+            </nav>
+
+            <button id="language-button" class="language-button">
+                EN
+            </button>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-background"></div>
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    INDEPENDENT GAME DEVELOPER
+                </p>
+
+                <h1>
+                    PLAY.
+                    <span>CREATE.</span>
+                    ENJOY.
+                </h1>
+
+                <p class="hero-subtitle"
+                   data-ja="遊びを、もっと楽しく。"
+                   data-en="Making games more enjoyable.">
+                    遊びを、もっと楽しく。
+                </p>
+
+                <p class="hero-description"
+                   data-ja="個人制作のゲームを公開しています。<br>お気に入りのゲームを見つけて、気軽に遊んでいってください。"
+                   data-en="We create and publish independent games.<br>Find your favorite and enjoy playing!">
+                    個人制作のゲームを公開しています。<br>
+                    お気に入りのゲームを見つけて、気軽に遊んでいってください。
+                </p>
+
+                <a href="#games" class="primary-button">
+                    <span data-ja="ゲームを見る" data-en="EXPLORE GAMES">ゲームを見る</span>
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-decoration decoration-one"></div>
+            <div class="hero-decoration decoration-two"></div>
+        </section>
+
+
+        <!-- Games -->
+        <section id="games" class="section games-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">OUR GAMES</p>
+                    <h2 data-ja="ゲーム" data-en="GAMES">ゲーム</h2>
+                    <p class="section-description"
+                       data-ja="さまざまなゲームを制作・公開しています。"
+                       data-en="Discover games created by our studio.">
+                        さまざまなゲームを制作・公開しています。
+                    </p>
+                </div>
+
+                <span class="section-number">01</span>
+            </div>
+
+
+            <div class="game-grid">
+
+                <!-- Game 1 -->
+                <article class="game-card">
+                    <a href="apps/" class="game-image slime-image">
+                        <span class="game-category">MOBILE GAME</span>
+                        <span class="image-placeholder">SLIME JUMP</span>
+                        <span class="game-arrow">↗</span>
+                    </a>
+
+                    <div class="game-info">
+                        <h3>Slime Jump</h3>
+                        <p data-ja="スライムを操作して、どこまでも上を目指そう！"
+                           data-en="Control a slime and climb as high as you can!">
+                            スライムを操作して、どこまでも上を目指そう！
+                        </p>
+                        <span class="game-platform">Google Play</span>
+                    </div>
+                </article>
+
+
+                <!-- Game 2 -->
+                <article class="game-card">
+                    <a href="#games" class="game-image browser-image">
+                        <span class="game-category">BROWSER GAME</span>
+                        <span class="image-placeholder">COMING SOON</span>
+                        <span class="game-arrow">↗</span>
+                    </a>
+
+                    <div class="game-info">
+                        <h3>Browser Game</h3>
+                        <p data-ja="ブラウザですぐに遊べるゲームを制作中！"
+                           data-en="A new browser game is coming soon!">
+                            ブラウザですぐに遊べるゲームを制作中！
+                        </p>
+                        <span class="game-platform">Web Browser</span>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- About -->
+        <section id="about" class="about-section">
+
+            <div class="about-inner">
+
+                <div>
+                    <p class="section-label">ABOUT US</p>
+                    <h2 data-ja="小さなアイデアから、<br>楽しいゲームを。"
+                        data-en="Small ideas,<br>Big fun.">
+                        小さなアイデアから、<br>楽しいゲームを。
+                    </h2>
+                </div>
+
+                <div class="about-description">
+                    <p data-ja="My Game Studioは、個人でゲームを開発・公開しているゲームスタジオです。スマートフォン向けゲームやブラウザゲームなど、さまざまな作品を制作しています。"
+                       data-en="My Game Studio is an independent game development studio. We create a variety of games, including mobile and browser games.">
+                        My Game Studioは、個人でゲームを開発・公開しているゲームスタジオです。
+                        スマートフォン向けゲームやブラウザゲームなど、さまざまな作品を制作しています。
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">M</span>
+                <span>MY GAME STUDIO</span>
+            </a>
+
+            <div class="footer-links">
+                <a href="privacy.html"
+                   data-ja="プライバシーポリシー"
+                   data-en="Privacy Policy">
+                    プライバシーポリシー
+                </a>
+            </div>
+
+            <p>© 2026 My Game Studio</p>
+
+        </div>
+
+    </footer>
+
 </body>
 </html>

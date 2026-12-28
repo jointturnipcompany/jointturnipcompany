@@ -350,21 +350,32 @@ a {
     }
 }
 
+
 @media (max-width: 600px) {
     .header {
-        padding: 15px 5%;
-    }
-
-    .nav {
-        gap: 12px;
-    }
-
-    .nav a {
-        font-size: 0.8rem;
+        padding: 12px 4%;
+        gap: 8px;
     }
 
     .logo {
-        font-size: 0.95rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+    }
+
+    .nav {
+        gap: 10px;
+        flex-shrink: 0;
+    }
+
+    .nav a {
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    #language-button {
+        padding: 6px 9px;
+        font-size: 0.75rem;
+        flex-shrink: 0;
     }
 
     .hero {
@@ -388,5 +399,19 @@ a {
     .footer {
         gap: 12px;
         flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo {
+        font-size: 0.75rem;
+    }
+
+    .nav {
+        gap: 7px;
+    }
+
+    .nav a {
+        font-size: 0.7rem;
     }
 }

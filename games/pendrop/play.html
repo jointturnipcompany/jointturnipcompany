@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PENDROP - Play</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080d18;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            display: block;
+        }
+
+        .fullscreen-button {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #7185ff;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="fullscreen-button" id="fullscreen-button">
+        全画面表示
+    </button>
+
+    <iframe
+        id="game-frame"
+        src="game/pendrop.html"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+    </iframe>
+
+    <script>
+        const frame = document.getElementById("game-frame");
+        const button = document.getElementById("fullscreen-button");
+
+        button.addEventListener("click", async () => {
+            try {
+                if (!document.fullscreenElement) {
+                    await frame.requestFullscreen();
+                } else {
+                    await document.exitFullscreen();
+                }
+            } catch (error) {
+                console.error("Fullscreen error:", error);
+            }
+        });
+    </script>
+
+</body>
+</html>

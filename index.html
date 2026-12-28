@@ -4,195 +4,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="My Game Studio - Games created with imagination.">
     <title>My Game Studio</title>
-    <meta name="description" content="個人制作のゲームを公開しています。Play games created by My Game Studio.">
-
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="header-inner">
+<header class="header">
+    <a href="index.html" class="logo">M<span>.</span> My Game Studio</a>
 
-            <a href="#" class="logo">
-                <span class="logo-icon">M</span>
-                <span>MY GAME STUDIO</span>
+    <nav class="nav">
+        <a href="#home" data-ja="ホーム" data-en="Home">ホーム</a>
+        <a href="#games" data-ja="ゲーム" data-en="Games">ゲーム</a>
+        <a href="#about" data-ja="スタジオについて" data-en="About">スタジオについて</a>
+        <button id="language-button" type="button">EN</button>
+    </nav>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="hero-label">PLAY. CREATE. ENJOY.</p>
+            <h1 data-ja="遊びを、もっと楽しく。"
+                data-en="Make Play More Enjoyable.">
+                遊びを、もっと楽しく。
+            </h1>
+            <p data-ja="My Game Studioへようこそ。<br>自由な発想で生まれたゲームをお届けします。"
+               data-en="Welcome to My Game Studio.<br>Discover games made with creativity and passion.">
+                My Game Studioへようこそ。<br>
+                自由な発想で生まれたゲームをお届けします。
+            </p>
+            <a href="#games" class="primary-button"
+               data-ja="ゲームを見る"
+               data-en="Explore Games">
+                ゲームを見る
             </a>
-
-            <nav class="nav">
-                <a href="#" data-ja="ホーム" data-en="HOME">ホーム</a>
-                <a href="#games" data-ja="ゲーム" data-en="GAMES">ゲーム</a>
-                <a href="#about" data-ja="スタジオについて" data-en="ABOUT">スタジオについて</a>
-            </nav>
-
-            <button id="language-button" class="language-button">
-                EN
-            </button>
-
         </div>
-    </header>
+    </section>
 
-
-    <main>
-
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-background"></div>
-
-            <div class="hero-content">
-
-                <p class="hero-label">
-                    INDEPENDENT GAME DEVELOPER
-                </p>
-
-                <h1>
-                    PLAY.
-                    <span>CREATE.</span>
-                    ENJOY.
-                </h1>
-
-                <p class="hero-subtitle"
-                   data-ja="遊びを、もっと楽しく。"
-                   data-en="Making games more enjoyable.">
-                    遊びを、もっと楽しく。
-                </p>
-
-                <p class="hero-description"
-                   data-ja="個人制作のゲームを公開しています。<br>お気に入りのゲームを見つけて、気軽に遊んでいってください。"
-                   data-en="We create and publish independent games.<br>Find your favorite and enjoy playing!">
-                    個人制作のゲームを公開しています。<br>
-                    お気に入りのゲームを見つけて、気軽に遊んでいってください。
-                </p>
-
-                <a href="#games" class="primary-button">
-                    <span data-ja="ゲームを見る" data-en="EXPLORE GAMES">ゲームを見る</span>
-                    <span>→</span>
-                </a>
-
-            </div>
-
-            <div class="hero-decoration decoration-one"></div>
-            <div class="hero-decoration decoration-two"></div>
-        </section>
-
-
-        <!-- Games -->
-        <section id="games" class="section games-section">
-
-            <div class="section-heading">
-                <div>
-                    <p class="section-label">OUR GAMES</p>
-                    <h2 data-ja="ゲーム" data-en="GAMES">ゲーム</h2>
-                    <p class="section-description"
-                       data-ja="さまざまなゲームを制作・公開しています。"
-                       data-en="Discover games created by our studio.">
-                        さまざまなゲームを制作・公開しています。
-                    </p>
-                </div>
-
-                <span class="section-number">01</span>
-            </div>
-
-
-            <div class="game-grid">
-
-                <!-- Game 1 -->
-                <article class="game-card">
-                    <a href="apps/" class="game-image slime-image">
-                        <span class="game-category">MOBILE GAME</span>
-                        <span class="image-placeholder">SLIME JUMP</span>
-                        <span class="game-arrow">↗</span>
-                    </a>
-
-                    <div class="game-info">
-                        <h3>Slime Jump</h3>
-                        <p data-ja="スライムを操作して、どこまでも上を目指そう！"
-                           data-en="Control a slime and climb as high as you can!">
-                            スライムを操作して、どこまでも上を目指そう！
-                        </p>
-                        <span class="game-platform">Google Play</span>
-                    </div>
-                </article>
-
-
-                <!-- Game 2 -->
-                <article class="game-card">
-                    <a href="games/" class="game-image browser-image">
-                        <span class="game-category">BROWSER GAME</span>
-                        <span class="image-placeholder">COMING SOON</span>
-                        <span class="game-arrow">↗</span>
-                    </a>
-
-                    <div class="game-info">
-                        <h3>Browser Game</h3>
-                        <p data-ja="ブラウザですぐに遊べるゲームを制作中！"
-                           data-en="A new browser game is coming soon!">
-                            ブラウザですぐに遊べるゲームを制作中！
-                        </p>
-                        <span class="game-platform">Web Browser</span>
-                    </div>
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- About -->
-        <section id="about" class="about-section">
-
-            <div class="about-inner">
-
-                <div>
-                    <p class="section-label">ABOUT US</p>
-                    <h2 data-ja="小さなアイデアから、<br>楽しいゲームを。"
-                        data-en="Small ideas,<br>Big fun.">
-                        小さなアイデアから、<br>楽しいゲームを。
-                    </h2>
-                </div>
-
-                <div class="about-description">
-                    <p data-ja="My Game Studioは、個人でゲームを開発・公開しているゲームスタジオです。スマートフォン向けゲームやブラウザゲームなど、さまざまな作品を制作しています。"
-                       data-en="My Game Studio is an independent game development studio. We create a variety of games, including mobile and browser games.">
-                        My Game Studioは、個人でゲームを開発・公開しているゲームスタジオです。
-                        スマートフォン向けゲームやブラウザゲームなど、さまざまな作品を制作しています。
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- Footer -->
-    <footer class="footer">
-
-        <div class="footer-inner">
-
-            <a href="#" class="logo">
-                <span class="logo-icon">M</span>
-                <span>MY GAME STUDIO</span>
-            </a>
-
-            <div class="footer-links">
-                <a href="privacy.html"
-                   data-ja="プライバシーポリシー"
-                   data-en="Privacy Policy">
-                    プライバシーポリシー
-                </a>
-            </div>
-
-            <p>© 2026 My Game Studio</p>
-
+    <section id="games" class="section games-section">
+        <div class="section-heading">
+            <p class="section-label">OUR GAMES</p>
+            <h2 data-ja="ゲーム" data-en="Games">ゲーム</h2>
+            <p data-ja="好きなスタイルでゲームを楽しもう。"
+               data-en="Choose your platform and start playing.">
+                好きなスタイルでゲームを楽しもう。
+            </p>
         </div>
 
-    </footer>
+        <div class="game-grid category-grid">
 
+            <a href="apps/" class="game-card category-card">
+                <div class="game-image mobile-image">
+                    <span>GOOGLE PLAY</span>
+                </div>
+                <div class="game-info">
+                    <span class="game-category">MOBILE GAMES</span>
+                    <h3>Google Play Games</h3>
+                    <p data-ja="Google Playで公開しているスマートフォン向けゲーム。"
+                       data-en="Mobile games published on Google Play.">
+                        Google Playで公開しているスマートフォン向けゲーム。
+                    </p>
+                    <span class="game-link"
+                          data-ja="ゲーム一覧を見る →"
+                          data-en="View Games →">
+                        ゲーム一覧を見る →
+                    </span>
+                </div>
+            </a>
+
+            <a href="games/" class="game-card category-card">
+                <div class="game-image browser-image">
+                    <span>PLAY ONLINE</span>
+                </div>
+                <div class="game-info">
+                    <span class="game-category">BROWSER GAMES</span>
+                    <h3>Browser Games</h3>
+                    <p data-ja="ブラウザ上ですぐに遊べるオリジナルゲーム。"
+                       data-en="Original games you can play directly in your browser.">
+                        ブラウザ上ですぐに遊べるオリジナルゲーム。
+                    </p>
+                    <span class="game-link"
+                          data-ja="ゲーム一覧を見る →"
+                          data-en="View Games →">
+                        ゲーム一覧を見る →
+                    </span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <section id="about" class="section about-section">
+        <div class="section-heading">
+            <p class="section-label">ABOUT</p>
+            <h2 data-ja="My Game Studioについて"
+                data-en="About My Game Studio">
+                My Game Studioについて
+            </h2>
+        </div>
+        <p data-ja="My Game Studioは、さまざまなアイデアを形にし、ゲームを制作・公開する個人ゲームスタジオです。"
+           data-en="My Game Studio is an independent game studio creating and publishing games inspired by original ideas.">
+            My Game Studioは、さまざまなアイデアを形にし、ゲームを制作・公開する個人ゲームスタジオです。
+        </p>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© My Game Studio</p>
+    <a href="privacy.html">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
 </body>
 </html>

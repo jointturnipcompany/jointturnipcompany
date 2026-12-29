@@ -1,6 +1,5 @@
 
 export async function onRequestGet(context) {
-    // 圧縮されたWASMファイルを取得
     const assetUrl = new URL(
         "/games/pendrop/game/pendrop.wasm.gz",
         context.request.url
@@ -9,26 +8,27 @@ export async function onRequestGet(context) {
     const response = await context.env.ASSETS.fetch(assetUrl);
 
     if (!response.ok) {
-        return new Response("WASM file not found", {
-            status: response.status
-        });
+        return new Response(
+            "Compressed WASM not found: " + response.status,
+            { status: 404 }
+        );
     }
 
     try {
-        // gzipを解凍
-        const decompressedStream = response.body.pipeThrough(
+        const stream = response.body.pipeThrough(
             new DecompressionStream("gzip")
         );
 
-        return new Response(decompressedStream, {
+        return new Response(stream, {
             headers: {
                 "Content-Type": "application/wasm",
-                "Cache-Control": "public, max-age=3600"
+                "Cache-Control": "no-cache"
             }
         });
     } catch (error) {
-        return new Response("WASM decompression failed", {
-            status: 500
-        });
+        return new Response(
+            "Decompression setup failed: " + error.message,
+            { status: 500 }
+        );
     }
 }

@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>PENDROP - Play</title>
 
@@ -12,63 +13,164 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
             margin: 0;
-            background: #080d18;
             overflow: hidden;
+            background: #080d18;
         }
 
-        iframe {
-            width: 100vw;
-            height: 100vh;
-            border: none;
+        body {
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ゲームとボタンをまとめる領域 */
+        .game-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .game-frame {
+            width: min(100vw, calc(100dvh * 16 / 9));
+            aspect-ratio: 16 / 9;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .game-frame iframe {
+            width: 100%;
+            height: 100%;
             display: block;
+            border: none;
+        }
+        
+        /* 縦画面 */
+        @media (orientation: portrait) {
+            .game-frame {
+                width: min(100vw, 100dvh);
+                aspect-ratio: 1 / 1;
+            }
         }
 
+        /* 全画面ボタン */
         .fullscreen-button {
             position: fixed;
-            top: 12px;
-            right: 12px;
+            top: max(12px, env(safe-area-inset-top));
+            right: max(12px, env(safe-area-inset-right));
             z-index: 10;
+
             padding: 10px 16px;
             border: none;
             border-radius: 8px;
+
             background: #7185ff;
             color: white;
+            font-size: 14px;
             cursor: pointer;
+        }
+
+        /* 全画面表示時 */
+        .game-container:fullscreen {
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .game-container:fullscreen .game-frame {
+            width: min(100vw, calc(100dvh * 16 / 9));
         }
     </style>
 </head>
 
 <body>
 
-    <button class="fullscreen-button" id="fullscreen-button">
-        全画面表示
-    </button>
+    <div class="game-container" id="game-container">
 
-    <iframe
-        id="game-frame"
-        src="game/pendrop.html"
-        allow="autoplay; fullscreen"
-        allowfullscreen>
-    </iframe>
+        <div class="game-frame">
+            <iframe
+                id="game-frame"
+                src="game/pendrop.html"
+                title="PENDROP Game"
+                allow="autoplay; fullscreen"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <button
+            class="fullscreen-button"
+            id="fullscreen-button">
+            全画面表示
+        </button>
+
+    </div>
 
     <script>
-        const frame = document.getElementById("game-frame");
+        const container = document.getElementById("game-container");
         const button = document.getElementById("fullscreen-button");
 
         button.addEventListener("click", async () => {
             try {
                 if (!document.fullscreenElement) {
-                    await frame.requestFullscreen();
+
+                    // 全画面表示
+                    await container.requestFullscreen();
+
+                    // スマホでは横画面にする
+                    if (screen.orientation &&
+                        screen.orientation.lock) {
+
+                        try {
+                            await screen.orientation.lock("landscape");
+                        } catch (error) {
+                            console.log(
+                                "画面の向きを変更できませんでした",
+                                error
+                            );
+                        }
+                    }
+
+                    button.textContent = "全画面を終了";
+
                 } else {
                     await document.exitFullscreen();
                 }
+
             } catch (error) {
                 console.error("Fullscreen error:", error);
             }
         });
+
+        // 全画面状態に応じてボタン表示を変更
+        document.addEventListener("fullscreenchange", () => {
+            button.textContent =
+                document.fullscreenElement
+                ? "全画面を終了"
+                : "全画面表示";
+        });
+
+        // 全画面終了時に画面の向きを解除
+        document.addEventListener("fullscreenchange", () => {
+            if (!document.fullscreenElement &&
+                screen.orientation &&
+                screen.orientation.unlock) {
+
+                screen.orientation.unlock();
+            }
+        });
     </script>
+
+</body>
+</html>
+
 
 </body>
 </html>

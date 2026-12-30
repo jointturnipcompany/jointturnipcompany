@@ -35,11 +35,16 @@
 
     <section class="game-grid">
 
-
         <a href="pendrop/" class="game-card">
             <div class="game-thumbnail">
-                <img src="pendrop/thumbnail.png"
-                     alt="PENDROP gameplay screenshot">
+                <span class="thumbnail-title">PENDROP</span>
+        
+                <img
+                    src="pendrop/thumbnail.png"
+                    alt="PENDROP gameplay screenshot"
+                    onload="this.previousElementSibling.style.display='none';"
+                    onerror="this.style.display='none';"
+                >
             </div>
         
             <div class="game-info">
@@ -56,6 +61,7 @@
                 </span>
             </div>
         </a>
+
 
     </section>
 

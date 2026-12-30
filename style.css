@@ -157,6 +157,16 @@ a {
     color: var(--subtext);
 }
 
+/* Thumbnail Title - Common Design */
+.game-image span,
+.game-thumbnail .thumbnail-title {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
 /* Game Cards */
 
 .game-grid {
@@ -239,12 +249,6 @@ a {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-
-    color: white;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    white-space: nowrap;
 }
 
 .mobile-image {
